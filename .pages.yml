@@ -12,6 +12,7 @@ content:
     list: true
     fields:
       - { name: title, label: Title, type: string, required: true }
+      - { name: featured, label: "Recommend on Portfolio page", type: boolean }
       - { name: slug, label: "Web address (lowercase-with-dashes, must be unique)", type: string, required: true }
       - { name: topic, label: Topic, type: string, required: true }
       - { name: date, label: Date, type: date }
@@ -26,6 +27,7 @@ content:
     list: true
     fields:
       - { name: title, label: Title, type: string, required: true }
+      - { name: featured, label: "Recommend on Portfolio page", type: boolean }
       - { name: slug, label: "Web address (lowercase-with-dashes, must be unique)", type: string, required: true }
       - { name: client, label: Client, type: string }
       - { name: discipline, label: Discipline, type: string }
@@ -33,3 +35,12 @@ content:
       - { name: summary, label: Short summary, type: text }
       - { name: body, label: Case study, type: rich-text, options: { format: html } }
       - { name: source, label: Original link (optional), type: string }
+  - name: about
+    label: About me
+    type: file
+    path: content/about.json
+    fields:
+      - { name: heading, label: Heading, type: string }
+      - { name: intro, label: Opening line, type: text }
+      - { name: story, label: About you, type: rich-text, options: { format: html } }
+      - { name: photo, label: Photo (optional), type: image }

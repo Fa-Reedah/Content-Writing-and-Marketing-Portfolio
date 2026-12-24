@@ -11,3 +11,10 @@ button,input{font:inherit;font-size:13px;border:1px solid #c9c6bd;border-radius:
 @media(max-width:700px){.grid,.feed a{grid-template-columns:1fr}.grid a{grid-column:1/-1}.grid a:nth-child(3n+1) .pic{aspect-ratio:4/3}.feed a{gap:16px}}
 header nav a{font:italic 500 21px/1 'Cormorant Garamond',Georgia,serif}
 .feed p,.post>p{white-space:pre-line}
+
+.brand{font:italic 700 36px/1 'Fraunces',Georgia,serif;color:#e83e43;letter-spacing:-.06em}.brand i{color:#141414;font-style:normal}
+.me{display:flex;gap:40px;align-items:center;background:#e83e43;color:#fff;margin:0 -5vw;padding:40px 5vw}.me>div{flex:1;max-width:720px}.me h1{font:italic 700 clamp(46px,7vw,92px)/1 'Fraunces',Georgia,serif;margin:0 0 20px;letter-spacing:-.04em}.lead{font:italic 26px/1.4 Georgia,serif}#me-photo{width:300px;max-width:100%;aspect-ratio:4/5;object-fit:cover}
+main section>h2{margin:56px 0 24px}.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 18px}.picks h3{font:700 20px/1.25 Manrope,sans-serif;margin:8px 0}
+.roles article{display:grid;grid-template-columns:1fr 3fr 1fr;gap:16px;border-top:1px solid #d9d7d0;padding:18px 0}.roles h3{margin:0}.roles small{font-weight:400;color:#77766f}
+@media(max-width:900px){.picks{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){header nav{gap:14px;flex-wrap:wrap}.me{flex-direction:column;align-items:flex-start}.picks,.roles article{grid-template-columns:1fr}}
