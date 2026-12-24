@@ -9,4 +9,4 @@ button,input{font:inherit;font-size:13px;border:1px solid #c9c6bd;border-radius:
 .feed a{display:grid;grid-template-columns:1fr 1.6fr;gap:32px;padding:30px 0;border-bottom:1px solid #d9d7d0}.feed .label{margin-top:0}
 .post{max-width:760px;margin:auto;padding:0 22px}.post h1{font-size:clamp(40px,7vw,76px);letter-spacing:-.05em}.post .pic{aspect-ratio:16/9}.body{font:19px/1.75 Georgia,serif;margin:36px 0}.body img{max-width:100%}
 @media(max-width:700px){.grid,.feed a{grid-template-columns:1fr}.grid a{grid-column:1/-1}.grid a:nth-child(3n+1) .pic{aspect-ratio:4/3}.feed a{gap:16px}}
-header nav a{font:italic 300 21px/1 'Cormorant Garamond',Georgia,serif}
+header nav a{font:italic 500 21px/1 'Cormorant Garamond',Georgia,serif}
