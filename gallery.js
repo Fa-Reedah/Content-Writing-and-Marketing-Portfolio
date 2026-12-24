@@ -1,22 +1,44 @@
 const gallery=document.querySelector('.gallery');
 const progress=document.querySelector('.progress');
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const desktop=()=>matchMedia('(min-width:701px)').matches;
-const SPEED=8; // pixels per second when drifting on its own
-let offset=0,maxOffset=0,direction=1,pausedUntil=Date.now()+2800;
-[...gallery.children].forEach((tile,i)=>tile.style.setProperty('--i',i));
-function paint(){gallery.style.transform=`translate3d(${-offset}px,0,0)`;progress.style.width=`${9+offset/Math.max(1,maxOffset)*65}%`}
+let offset=0,maxOffset=0,pausedUntil=0;
+const desktop=()=>window.matchMedia('(min-width:701px)').matches;
 function measure(){if(!desktop()){gallery.style.transform='';return}maxOffset=Math.max(0,gallery.scrollWidth-innerWidth);offset=Math.min(offset,maxOffset);paint()}
-function move(by){pausedUntil=Date.now()+4000;offset=Math.max(0,Math.min(maxOffset,offset+by));paint()}
-addEventListener('resize',measure);
-addEventListener('wheel',e=>{if(!desktop()||!maxOffset)return;e.preventDefault();move(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)},{passive:false});
-addEventListener('keydown',e=>{if(!desktop())return;if(e.key==='ArrowRight'||e.key==='PageDown')move(innerWidth*.68);if(e.key==='ArrowLeft'||e.key==='PageUp')move(-innerWidth*.68)});
-// hold still while a picture is hovered so its title can be read
-let hovering=false;
-gallery.addEventListener('mouseover',e=>hovering=!!e.target.closest('.tile'));
-gallery.addEventListener('mouseleave',()=>hovering=false);
+function paint(){gallery.style.transform=`translate3d(${-offset}px,0,0)`;if(progress)progress.style.width=`${9+offset/Math.max(1,maxOffset)*77}%`}
+window.addEventListener('resize',measure);
+window.addEventListener('wheel',event=>{if(!desktop()||maxOffset<=0)return;pausedUntil=Date.now()+4000;event.preventDefault();offset=Math.max(0,Math.min(maxOffset,offset+(Math.abs(event.deltaX)>Math.abs(event.deltaY)?event.deltaX:event.deltaY)*1.08));paint()},{passive:false});
+window.addEventListener('keydown',event=>{if(!desktop())return;pausedUntil=Date.now()+4000;const step=innerWidth*.68;if(event.key==='ArrowRight'||event.key==='PageDown'){offset=Math.min(maxOffset,offset+step);paint()}if(event.key==='ArrowLeft'||event.key==='PageUp'){offset=Math.max(0,offset-step);paint()}},{passive:true});
 measure();
-if(!still){let last=performance.now();requestAnimationFrame(function drift(now){const dt=Math.min(40,now-last);last=now;
-if(desktop()&&!hovering&&Date.now()>pausedUntil&&maxOffset>0){offset+=direction*SPEED*dt/1000;if(offset>=maxOffset){offset=maxOffset;direction=-1}if(offset<=0){offset=0;direction=1}paint()}
-requestAnimationFrame(drift)})}
-document.querySelector('.nav-menu')?.addEventListener('click',()=>{location.href='portfolio.html'});
+// Intro: tiles gather into a block around the wordmark, then go to their places.
+async function intro(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const tiles=[...gallery.querySelectorAll('.tile')];
+  const phone=!desktop();
+  const cols=phone?4:6,rows=phone?5:3,gap=8;
+  const w=Math.min((innerWidth*.92-gap*(cols-1))/cols,190),h=Math.min(w*(phone?1.1:.78),(innerHeight*.8-gap*(rows-1))/rows);
+  const x0=(innerWidth-cols*w-(cols-1)*gap)/2,y0=(innerHeight-rows*h-(rows-1)*gap)/2;
+  const hole=(r,c)=>phone?(r===1||r===2)&&(c===1||c===2):r===1&&(c===2||c===3);
+  const slots=[];
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)if(!hole(r,c))slots.push({left:x0+c*(w+gap),top:y0+r*(h+gap),width:w,height:h});
+  const layer=document.createElement('div');layer.className='intro';
+  const mark=document.createElement('span');mark.innerHTML='saka<i>.</i>';mark.style.top=`${y0+(phone?2*h+1.5*gap:1.5*h+gap)}px`;
+  const px=b=>({left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px'});
+  const clones=tiles.slice(0,slots.length).map((t,i)=>{const img=t.querySelector('img').cloneNode();img.alt='';Object.assign(img.style,px(slots[i]));layer.append(img);return img});
+  layer.append(mark);document.body.append(layer);document.body.classList.add('intro-on');
+  try{
+    await Promise.all(clones.map((c,i)=>c.animate([{scale:'0'},{scale:i%2?'1.3 .7':'.6 1.3',offset:.45},{scale:i%3?'.85 1.12':'1.15 .85',offset:.72},{scale:'1'}],{duration:1100,delay:i*30,fill:'both',easing:'ease-out'}).finished));
+    await new Promise(r=>setTimeout(r,600));
+    const nav=document.querySelector('.wordmark').getBoundingClientRect();
+    const move={duration:900,fill:'forwards',easing:'cubic-bezier(.6,0,.2,1)'};
+    mark.animate([{top:mark.style.top},{top:nav.top+nav.height/2+'px'}],move);
+    if(phone)layer.animate([{backgroundColor:'#e83e43'},{backgroundColor:'#fff'}],move);
+    if(phone)mark.animate([{color:'#fff',fontSize:'42px'},{color:'#e83e43',fontSize:'54px'}],move);
+    await Promise.all(clones.map((c,i)=>c.animate([px(slots[i]),px(tiles[i].getBoundingClientRect())],move).finished));
+  }finally{layer.remove();document.body.classList.remove('intro-on')}
+}
+intro();
+// Slow automatic drift lets the gallery read as a sideways canvas; interaction pauses it.
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let last=performance.now();function drift(now){const dt=Math.min(40,now-last);last=now;if(desktop()&&Date.now()>pausedUntil&&maxOffset>0){offset+=dt*0.012;if(offset>=maxOffset)offset=0;paint()}requestAnimationFrame(drift)}requestAnimationFrame(drift)}
+document.querySelector('.nav-menu').addEventListener('click',()=>document.querySelector('.gallery-nav').classList.toggle('open'));
+// phones: the tile near the top of the screen shows its title
+const seen=new IntersectionObserver(list=>list.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-22% 0px -68% 0px'});
+document.querySelectorAll('.tile').forEach(t=>seen.observe(t));
