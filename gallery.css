@@ -15,3 +15,5 @@
 .landing{background:#fff;padding-top:92px;mask-image:none}.gallery{grid-template-columns:1fr;grid-auto-rows:auto;gap:5vw;padding:0 5.2vw 8vw;mask-image:none}.tile,.tile:nth-child(n){aspect-ratio:3/2;height:auto;overflow:hidden}
 .tile-info{top:0;bottom:0;background:#eb3f43;justify-content:center;align-items:center;text-align:center;padding:20px;gap:10px;opacity:0;transform:none}.tile:hover .tile-info,.tile:focus-visible .tile-info{opacity:0}.tile.on .tile-info{opacity:1}.tile-info small{font-size:12px;color:#fff;order:2}.tile-info b{font:400 22px/1.3 Arial,sans-serif}
 .scroll-cue{display:none}}
+/* desktop menu links: white and a little bolder */
+@media(min-width:701px){.gallery-nav a{color:#fff;font-weight:600}}
