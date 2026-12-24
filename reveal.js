@@ -7,16 +7,14 @@ fetch('content/experience.json',{cache:'no-cache'}).then(r=>r.json()).then(list=
   if(location.hash&&!document.body.classList.contains('locked'))document.querySelector(location.hash)?.scrollIntoView();
 });
 // opening screen: only the headline and arrow until the arrow is pressed
-const words=document.querySelector('.hero-words'),arrow=document.querySelector('.round-link');
+const arrow=document.querySelector('.round-link');
 if(!location.hash){
   document.body.classList.add('locked');scrollTo(0,0);
   arrow.addEventListener('click',e=>{
     if(!document.body.classList.contains('locked'))return;
     e.preventDefault();
-    const from=words.getBoundingClientRect();
     document.body.classList.replace('locked','revealed');
-    const to=words.getBoundingClientRect();
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-      words.animate([{transform:`translate(${from.left-to.left}px,${from.top-to.top}px)`},{transform:'none'}],{duration:900,easing:'cubic-bezier(.65,0,.25,1)'});
+    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelector('#about').scrollIntoView({behavior:still?'auto':'smooth'});
   });
 }
