@@ -39,6 +39,8 @@ intro();
 // Slow automatic drift lets the gallery read as a sideways canvas; interaction pauses it.
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let last=performance.now();function drift(now){const dt=Math.min(40,now-last);last=now;if(desktop()&&Date.now()>pausedUntil&&maxOffset>0){offset+=dt*0.012;if(offset>=maxOffset)offset=0;paint()}requestAnimationFrame(drift)}requestAnimationFrame(drift)}
 document.querySelector('.nav-menu').addEventListener('click',()=>document.querySelector('.gallery-nav').classList.toggle('open'));
-// phones: the tile near the top of the screen shows its title
-const seen=new IntersectionObserver(list=>list.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-22% 0px -68% 0px'});
-document.querySelectorAll('.tile').forEach(t=>seen.observe(t));
+// touch screens: the first tap shows the title, the second tap opens the link
+const clearTitles=()=>document.querySelectorAll('.tile.on').forEach(t=>t.classList.remove('on'));
+document.addEventListener('click',e=>{const tile=e.target.closest('.tile');if(!tile){clearTitles();return}
+if(matchMedia('(hover: none)').matches&&!tile.classList.contains('on')){e.preventDefault();clearTitles();tile.classList.add('on')}});
+addEventListener('pageshow',clearTitles);

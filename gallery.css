@@ -17,3 +17,8 @@
 .scroll-cue{display:none}}
 /* desktop menu links: white and a little bolder */
 @media(min-width:701px){.gallery-nav a{color:#fff;font-weight:600}}
+/* phones: title only on hover or first tap */
+@media(max-width:700px) and (hover:hover){.tile:hover .tile-info{opacity:1}}
+/* menu links: light, tall, flowing */
+.gallery-nav nav a,.gallery-nav .nav-contact{font:italic 300 23px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.02em}
+@media(max-width:700px){.gallery-nav nav a,.gallery-nav .nav-contact{font-size:26px}}
