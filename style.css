@@ -13,3 +13,14 @@
 @media(max-width:760px){.hero{padding-top:44px}.hero-kicker{font-size:21px}.about-story{font-size:18px;min-height:0}}
 /* divider between the opening and About */
 #about.about{border-top:3px solid var(--red);background:#fbeae6}
+
+/* opening screen */
+.hero-words{width:fit-content;max-width:100%}
+.locked{overflow:hidden}.locked .topbar,.locked main>section:not(.hero),.locked footer{display:none}
+.locked .hero{height:100vh;height:100svh;justify-content:center;align-items:center;text-align:center;padding-top:0;padding-bottom:0}.locked .hero-words{margin:0 auto}.locked .hero-kicker{font-size:clamp(24px,3vw,36px)}.locked .hero-bottom{justify-content:center}
+.locked .round-link{width:62px;height:62px;background:var(--red);border-color:var(--red);color:#fff;animation:press 1.4s ease-in-out infinite}
+@keyframes press{0%,100%{translate:0 0;box-shadow:0 0 0 0 #e7353566}50%{translate:0 12px;box-shadow:0 0 0 14px #e7353500}}
+.revealed .topbar,.revealed main>section:not(.hero){animation:rise .9s ease .35s both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.project:hover .project-art{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 18px 30px #0002}
+@media(prefers-reduced-motion:reduce){.locked .round-link,.revealed .topbar,.revealed main>section{animation:none!important}}

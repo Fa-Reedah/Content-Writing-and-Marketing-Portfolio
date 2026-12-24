@@ -46,3 +46,14 @@ content:
       - { name: intro, label: Opening line, type: text }
       - { name: story, label: About you, type: rich-text, options: { format: html } }
       - { name: photo, label: Photo (optional), type: image }
+  - name: experience
+    label: Experience
+    type: file
+    path: content/experience.json
+    list: true
+    fields:
+      - { name: role, label: Job title, type: string, required: true }
+      - { name: company, label: Company, type: string }
+      - { name: dates, label: "Dates, e.g. Feb - Jul 2025", type: string }
+      - { name: location, label: Location, type: string }
+      - { name: description, label: What you did, type: text }
