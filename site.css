@@ -18,3 +18,14 @@ main section>h2{margin:56px 0 24px}.picks{display:grid;grid-template-columns:rep
 .roles article{display:grid;grid-template-columns:1fr 3fr 1fr;gap:16px;border-top:1px solid #d9d7d0;padding:18px 0}.roles h3{margin:0}.roles small{font-weight:400;color:#77766f}
 @media(max-width:900px){.picks{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){header nav{gap:14px;flex-wrap:wrap}.me{flex-direction:column;align-items:flex-start}.picks,.roles article{grid-template-columns:1fr}}
+
+/* opening screen on Work and Writing */
+.cover{margin:40px 0 30px}.cover-words{width:fit-content;max-width:100%}.cover-words p{margin:0;font:italic 26px/1.2 Georgia,serif;color:#77766f}.cover h1{margin:8px 0 0}.cover h1 em{font-style:normal;color:#e73535}
+.opened .intro-arrow{display:none}.covered{overflow:hidden}.covered header,.covered footer,.covered .tools,.covered #list{display:none}
+.covered .cover{margin:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.intro-arrow{margin-top:36px;width:46px;height:46px;padding:0;background:#141414;border-color:#141414;color:#fff;font-size:20px;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{translate:0 10px}}
+.opened header,.opened .tools,.opened #list{animation:rise .9s ease .35s both}
+.opened header{position:relative;z-index:5}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.intro-arrow,.opened header,.opened .tools,.opened #list{animation:none}}
