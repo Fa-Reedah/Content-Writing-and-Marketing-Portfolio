@@ -1,0 +1,72 @@
+[
+  {
+    "title": "Sales Retreat — 7-Day Bootcamp",
+    "slug": "sales-retreat",
+    "client": "Newsletter",
+    "discipline": "Email",
+    "image": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1600&q=85",
+    "summary": "A full week of practical sales lessons, designed as a daily bootcamp delivered to the inbox.",
+    "body": "<p>This educational newsletter series introduces sales fundamentals through a structured seven-day experience. Each edition gives readers a focused idea and a useful next step, bringing clarity and momentum to the way they approach sales.</p>",
+    "source": "https://drive.google.com/drive/folders/1gBQXyvlPJePvfyljMMcuVDSlid9Vt-uw"
+  },
+  {
+    "title": "Compliance, Made Clear",
+    "slug": "est-audit",
+    "client": "EST Audit",
+    "discipline": "Social",
+    "image": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=85",
+    "summary": "Clear, useful content helping SMEs understand compliance laws, tax responsibilities, and accounting best practices.",
+    "body": "<p>For EST Audit, I wrote LinkedIn posts that make complex business requirements easier to understand. The goal was to help small and medium-sized businesses feel more confident about the practical steps behind compliance.</p>",
+    "source": "https://www.linkedin.com/posts/estaudit_ng_estaudit-activity-7434964096627871744-kIFg"
+  },
+  {
+    "title": "Make Space to Think",
+    "slug": "mindshift",
+    "client": "MindShift",
+    "discipline": "Social",
+    "image": "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1600&q=85",
+    "summary": "Repositioning journaling as an everyday tool for reflection, not an occasional luxury.",
+    "body": "<p>This social ad reframes journaling for modern audiences: a small, accessible practice that makes room to think. The copy brings a relatable personal insight into a clear brand message.</p>",
+    "source": "https://www.linkedin.com/posts/fareedah-saka-8664a0319_i-never-used-to-journal-it-felt-like-a-luxury-activity-7338316181012914177-i8LT"
+  },
+  {
+    "title": "Inbox, Meet Impact",
+    "slug": "ib-email",
+    "client": "iBoost",
+    "discipline": "Email",
+    "image": "https://images.unsplash.com/photo-1557200134-90327ee9fafa?auto=format&fit=crop&w=1600&q=85",
+    "summary": "Story-led email copy pairing a persuasive message with a clear next step.",
+    "body": "<p>Email samples created for iBoost, combining persuasion techniques and storytelling to support stronger opens and conversions.</p>",
+    "source": "https://docs.google.com/document/d/12hHlydQRAX8Wsd7G5xoB5D-fvt2gyHoEu-QvkqOKLhA/edit?usp=sharing"
+  },
+  {
+    "title": "HUSH — A Story for What’s Next",
+    "slug": "hush",
+    "client": "HUSH",
+    "discipline": "Strategy",
+    "image": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=85",
+    "summary": "Marketing documentation and positioning for a product ready to grow.",
+    "body": "<p>I led marketing documentation for HUSH, developing a 10K growth strategy, investor pitch deck, and messaging to support its product positioning alongside a landing page build.</p>",
+    "source": "https://drive.google.com/drive/folders/1DU8nTXBNIb-rMz6iULPb4GBEB86oksEN"
+  },
+  {
+    "title": "Move at Your Own Pace",
+    "slug": "logistics",
+    "client": "Social",
+    "discipline": "Social",
+    "image": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=85",
+    "summary": "Punchy ad copy focused on speed, affordability, and reliability.",
+    "body": "<p>Social ad copy for a logistics company, built around the practical reasons customers choose a delivery partner: speed, affordability, and reliability.</p>",
+    "source": "https://www.linkedin.com/posts/fareedah-saka-8664a0319_looking-for-a-fast-and-affordable-drive-activity-7335802789014523904-QMzy"
+  },
+  {
+    "title": "Loveth — Health Awareness",
+    "slug": "loveth",
+    "client": "Health",
+    "discipline": "Content",
+    "image": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1600&q=85",
+    "summary": "Accessible content on mental health, stress, stigma, and healthy sleep routines.",
+    "body": "<p>Short X posts, longer posts, and articles created to help a health awareness brand educate and engage its audience on topics that deserve care and clarity.</p>",
+    "source": ""
+  }
+]
