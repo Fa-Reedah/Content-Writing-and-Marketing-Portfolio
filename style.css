@@ -26,3 +26,8 @@
 @media(prefers-reduced-motion:reduce){.locked .round-link,.revealed .topbar,.revealed main>section{animation:none!important}}
 /* About fills the screen; the phone menu stays above the headline */
 #about.about{min-height:100vh;min-height:100svh}.topbar{position:relative;z-index:20}
+
+/* black arrow, matching the Work and Writing openings */
+.locked .round-link{width:46px;height:46px;background:#141414;border-color:#141414;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{translate:0 10px}}
+@media(prefers-reduced-motion:reduce){.locked .round-link{animation:none}}

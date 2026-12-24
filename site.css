@@ -29,3 +29,7 @@ main section>h2{margin:56px 0 24px}.picks{display:grid;grid-template-columns:rep
 .opened header{position:relative;z-index:5}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.intro-arrow,.opened header,.opened .tools,.opened #list{animation:none}}
+
+/* after the arrow: land on the content, fade in without shifting it */
+.opened .intro-arrow{display:inline-block}.opened .tools,.opened #list{animation-name:appear}.opened #list{min-height:100vh}
+@keyframes appear{from{opacity:0}to{opacity:1}}
