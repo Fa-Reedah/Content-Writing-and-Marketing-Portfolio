@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
   <header class="topbar">
@@ -22,20 +22,17 @@
   </header>
   <main id="home">
     <section class="hero">
-      <div class="hero-top"><span>Independent writer &amp; storyteller</span><span>Ota, Nigeria · Available for projects</span></div>
+      <p class="hero-kicker">I turn ideas into</p>
       <h1>Words that<br><em>move people.</em></h1>
       <div class="hero-bottom">
-        <p>I turn thoughtful ideas into clear, compelling stories that help brands connect, convert, and stay remembered.</p>
         <a class="round-link" href="#about" aria-label="Read about me">↓</a>
-        <span class="hero-note">Content strategy · Copywriting<br>Brand storytelling · Email</span>
       </div>
-      <div class="hero-stamp">S<span>F</span></div>
     </section>
 
-    <section id="about" class="about section-pad"><div class="about-label"><p class="eyebrow">A little about me <span>01</span></p><div class="portrait-mark">S<span>F</span></div></div><div class="about-copy"><h2>Curiosity first.<br><em>Clarity always.</em></h2><p class="about-lead" id="me-intro"></p><div class="about-story" id="me-story"></div><div class="skills"><span>Content strategy</span><span>Sales copy &amp; ads</span><span>Script writing</span><span>Email marketing</span><span>Brand voice</span></div></div></section>
+    <section id="about" class="about section-pad"><div class="about-copy"><h2><span id="me-title">Curiosity first.</span><br><em id="me-accent">Clarity always.</em></h2><p class="about-lead" id="me-intro"></p><div class="about-story" id="me-story"></div><div class="skills"><span>Content strategy</span><span>Sales copy &amp; ads</span><span>Script writing</span><span>Email marketing</span><span>Brand voice</span></div></div></section>
 
     <section id="work" class="work section-pad">
-      <div class="section-heading"><p class="eyebrow">Recommended reads <span>02</span></p><h2>Start with<br><em>these.</em></h2><p class="section-intro">A selection of words, campaigns, and stories built to make the message mean something.</p></div>
+      <div class="picks-heading"><p>In case you’re wondering where to start, these are some of my all-time favourites, so</p><h2>start with <em>these.</em></h2></div>
       <div class="projects">
         <a class="project" href="post.html?type=work&id=sales-retreat">
           <div class="project-art art-yellow"><div class="sun-mark">✳</div><span class="art-kicker">A SALES BOOTCAMP IN YOUR INBOX</span><strong>One week.<br>One big shift.</strong><span class="art-footer">SALES RETREAT · NEWSLETTER SERIES</span></div>
@@ -60,7 +57,7 @@
       </div>
     </section>
 
-    <section id="experience" class="experience section-pad"><div class="section-heading"><p class="eyebrow">Where I’ve been <span>03</span></p><h2>Good work is<br><em>good company.</em></h2></div><div class="roles">
+    <section id="experience" class="experience section-pad"><div class="since"><p>I’ve been a writer for as long as I can remember. Brands got to meet that gift</p><h2>in <em>2024.</em></h2></div><div class="roles">
       <article><span class="role-date">Feb — Jul 2025</span><div><h3>Email Copywriter <small>iBoost Agency</small></h3><p>Wrote sales ads that lifted monthly engagement by around 10% and worked with the content team on compelling scripts.</p></div><span class="role-type">Volunteer · Akure</span></article>
       <article><span class="role-date">Jan — Feb 2024</span><div><h3>Brand Identity Strategist <small>Rite Coatings Limited</small></h3><p>Supported the marketing team for a product reveal and built email campaigns to drive attendance and engagement.</p></div><span class="role-type">Lagos</span></article>
       <article><span class="role-date">Present</span><div><h3>Brand Storyteller <small>Fikki Foods</small></h3><p>Create customer-centred content, product descriptions, and promotional copy shaped for the local market.</p></div><span class="role-type">Ogun</span></article>
@@ -73,7 +70,9 @@
     fetch('content/about.json',{cache:'no-cache'}).then(r=>r.json()).then(a=>{
       document.querySelector('#me-intro').textContent=a.intro||'';
       document.querySelector('#me-story').innerHTML=a.story||'';
-      if(a.photo){const p=document.querySelector('.portrait-mark');const i=new Image();i.src=a.photo;i.alt='Fareedah';i.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%';p.replaceChildren(i)}
+      if(a.title)document.querySelector('#me-title').textContent=a.title;
+      if(a.accent)document.querySelector('#me-accent').textContent=a.accent;
+      if(a.photo){const i=new Image();i.src=a.photo;i.alt='Fareedah';i.className='me-photo';document.querySelector('#me-story').before(i)}
       if(location.hash)document.querySelector(location.hash)?.scrollIntoView();
     });
   </script>
