@@ -872,3 +872,16 @@ footer small {
   padding: 0;
   object-fit: cover;
 }
+
+.skills span {
+  border: 2px solid var(--ink);
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+.skills span:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}

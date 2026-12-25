@@ -42,7 +42,12 @@ function listing(items, key, type) {
           ),
           el('h2', '', i.title),
           el('p', '', i.summary),
-          el('span', 'more', i.onRequest ? 'Request to read →' : 'Read more →'),
+          labelled(
+            'span',
+            'more',
+            i.onRequest ? 'Request to read' : 'Read more',
+            i.onRequest ? 'lock' : 'book',
+          ),
         );
         a.append(picture(i), text);
         const inside = extras.filter((x) => x.series === i.slug);
@@ -120,7 +125,7 @@ function single(items) {
         el('span', 'label', x.label || (x.onRequest ? 'On request' : '')),
         el('h2', '', x.title),
         el('p', '', x.summary),
-        el('span', 'more', 'Read →'),
+        labelled('span', 'more', 'Read', x.onRequest ? 'lock' : 'book'),
       );
       a.append(picture(x), t);
       list.append(a);
@@ -128,7 +133,7 @@ function single(items) {
     box.append(el('h2', '', `${inside.length} write-ups inside`), list);
   }
   if (p.source) {
-    const a = el('a', 'more', 'View the original ↗');
+    const a = labelled('a', 'more', 'View the original', 'book');
     a.href = p.source;
     a.target = '_blank';
     a.rel = 'noreferrer';

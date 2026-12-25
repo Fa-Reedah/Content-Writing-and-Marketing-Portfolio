@@ -25,7 +25,7 @@ Promise.all([load('work'), load('posts')]).then(([work, posts]) => {
           img,
           el('span', 'label', i.client || i.topic),
           el('h3', '', i.title),
-          el('span', 'more', 'Read more →'),
+          labelled('span', 'more', 'Read more', 'book'),
         );
         return a;
       }),

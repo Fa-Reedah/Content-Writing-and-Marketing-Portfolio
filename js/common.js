@@ -21,3 +21,12 @@ siteLinks.then((site) => {
     a.href = linkHref[type](site[type]);
   });
 });
+
+// A label followed by an icon from css/icons.css.
+const labelled = (tag, className, text, icon) => {
+  const node = el(tag, className, `${text} `);
+  const mark = el('i', `icon icon-${icon}`);
+  mark.setAttribute('aria-hidden', 'true');
+  node.append(mark);
+  return node;
+};
