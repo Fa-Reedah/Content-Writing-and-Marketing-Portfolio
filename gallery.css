@@ -22,3 +22,5 @@
 /* menu links: light, tall, flowing */
 .gallery-nav nav a,.gallery-nav .nav-contact{font:italic 500 23px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.02em}
 @media(max-width:700px){.gallery-nav nav a,.gallery-nav .nav-contact{font-size:26px}}
+
+@media(min-width:701px){.gallery{grid-template-columns:none;grid-auto-columns:clamp(175px,15vw,285px);grid-auto-flow:column dense}}
