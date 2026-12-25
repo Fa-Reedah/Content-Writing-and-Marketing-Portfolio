@@ -1,4 +1,5 @@
 const page=document.body.dataset.page;
+let extras=[];
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
 const load=name=>fetch(`content/${name}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(name);return r.json()});
 const date=d=>d?new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'';
@@ -14,8 +15,13 @@ function listing(items,key,type){
     list.replaceChildren(...shown.map(i=>{
       const a=el('a');a.href=`post.html?type=${type}&id=${encodeURIComponent(i.slug)}`;
       const text=el('div');
-      text.append(el('span','label',[i.client,i[key],date(i.date)].filter(Boolean).join(' · ')),el('h2','',i.title),el('p','',i.summary),el('span','more','Read more →'));
-      a.append(picture(i),text);return a;
+      text.append(el('span','label',[...(i.tag?[i.tag]:[i.client,i[key]]),date(i.date),i.onRequest&&'On request'].filter(Boolean).join(' · ')),el('h2','',i.title),el('p','',i.summary),el('span','more',i.onRequest?'Request to read →':'Read more →'));
+      a.append(picture(i),text);
+      const inside=extras.filter(x=>x.series===i.slug);
+      if(!inside.length)return a;
+      const box=el('div','series'),drop=el('details');
+      drop.append(el('summary','',`${inside.length} write-ups inside`),...inside.map(x=>{const l=el('a','',`${x.label}: ${x.title}`);l.href=`post.html?type=letters&id=${x.slug}`;return l}));
+      box.append(a,drop);return box;
     }));
     if(!shown.length)list.append(el('p','','Nothing here yet.'));
   };
@@ -33,12 +39,23 @@ function single(items){
   const p=items.find(i=>i.slug===id);
   if(!p){box.append(el('h1','','Page not found'));return}
   document.title=`${p.title} — Saka Fareedah`;
-  box.append(el('h1','',p.title),el('span','label',[p.client,p.topic||p.discipline,date(p.date)].filter(Boolean).join(' · ')),el('p','',p.summary));
+  box.append(el('h1','',p.title),el('span','label',(p.tag?[p.tag]:[p.client,p.label||p.topic||p.discipline,date(p.date)]).filter(Boolean).join(' · ')),el('p','',p.summary));
   if(p.image)box.append(picture(p));
   const body=el('div','body');body.innerHTML=p.body||'';box.append(body);
+  if(p.onRequest){
+    box.append(el('p','','This piece is under a client agreement, so it is shared on request.'));
+    const r=el('a','request','Request to read');r.href=`mailto:fareedahtitilayo30@gmail.com?subject=${encodeURIComponent('Request to read: '+p.title)}`;box.append(r);
+  }
+  const inside=extras.filter(x=>x.series===p.slug);
+  if(inside.length){
+    const list=el('div','feed');
+    inside.forEach(x=>{const a=el('a'),t=el('div');a.href=`post.html?type=letters&id=${x.slug}`;t.append(el('span','label',x.label),el('h2','',x.title),el('p','',x.summary),el('span','more','Read →'));a.append(picture(x),t);list.append(a)});
+    box.append(el('h2','',`${inside.length} write-ups inside`),list);
+  }
   if(p.source){const a=el('a','more','View the original ↗');a.href=p.source;a.target='_blank';a.rel='noreferrer';box.append(a)}
 }
 
-const type=page==='work'?'work':page==='blog'?'posts':new URLSearchParams(location.search).get('type')==='work'?'work':'posts';
-load(type).then(items=>page==='post'?single(items):listing(items,type==='work'?'discipline':'topic',type))
+const asked=new URLSearchParams(location.search).get('type');
+const type=page==='work'?'work':page==='blog'?'posts':['work','letters'].includes(asked)?asked:'posts';
+Promise.all([load(type),load('letters').catch(()=>[])]).then(([items,letters])=>(extras=letters,page==='post'?single(items):listing(items,type==='work'?'discipline':'topic',type)))
   .catch(()=>{(document.querySelector('#list')||document.querySelector('#post')).textContent='Could not load the content. Please refresh.'});
