@@ -16,6 +16,7 @@ content:
       - { name: slug, label: "Web address (lowercase-with-dashes, must be unique)", type: string, required: true }
       - { name: topic, label: Topic, type: string, required: true }
       - { name: client, label: Client (optional), type: string }
+      - { name: series, label: "Series it belongs to (project web address, optional)", type: string }
       - { name: onRequest, label: "Share on request only (leave the writing empty)", type: boolean }
       - { name: date, label: Date, type: date }
       - { name: image, label: Cover image, type: image }
@@ -61,7 +62,7 @@ content:
       - { name: location, label: Location, type: string }
       - { name: description, label: What you did, type: text }
   - name: letters
-    label: Newsletters inside a project
+    label: Series pieces (newsletters and emails)
     type: file
     path: content/letters.json
     list: true

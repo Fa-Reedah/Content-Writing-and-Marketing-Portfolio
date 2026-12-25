@@ -45,3 +45,4 @@ main section>h2{margin:56px 0 24px}.picks{display:grid;grid-template-columns:rep
 .post .feed a{grid-template-columns:1fr 2fr;gap:20px}.post .feed .pic{aspect-ratio:4/3}
 .request{display:inline-block;background:#141414;color:#fff;border-radius:30px;padding:12px 22px;font-weight:700}
 @media(max-width:700px){.grid>.series{grid-column:1/-1}.series:nth-child(3n+1) .pic{aspect-ratio:4/3}.post .feed a{grid-template-columns:1fr}}
+.feed>.series>a{border:0;padding-bottom:10px}.feed>.series{border-bottom:1px solid #d9d7d0;padding-bottom:14px}.feed .pic{aspect-ratio:4/3}

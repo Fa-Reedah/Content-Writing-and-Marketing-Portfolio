@@ -13,14 +13,14 @@ function listing(items,key,type){
     const q=(search?.value||'').toLowerCase();
     const shown=items.filter(i=>(active==='All'||i[key]===active)&&`${i.title} ${i.summary}`.toLowerCase().includes(q));
     list.replaceChildren(...shown.map(i=>{
-      const a=el('a');a.href=`post.html?type=${type}&id=${encodeURIComponent(i.slug)}`;
+      const a=el('a');a.href=`post.html?type=${i.isSeries?'work':type}&id=${encodeURIComponent(i.slug)}`;
       const text=el('div');
       text.append(el('span','label',[...(i.tag?[i.tag]:[i.client,i[key]]),date(i.date),i.onRequest&&'On request'].filter(Boolean).join(' · ')),el('h2','',i.title),el('p','',i.summary),el('span','more',i.onRequest?'Request to read →':'Read more →'));
       a.append(picture(i),text);
       const inside=extras.filter(x=>x.series===i.slug);
       if(!inside.length)return a;
       const box=el('div','series'),drop=el('details');
-      drop.append(el('summary','',`${inside.length} write-ups inside`),...inside.map(x=>{const l=el('a','',`${x.label}: ${x.title}`);l.href=`post.html?type=letters&id=${x.slug}`;return l}));
+      drop.append(el('summary','',`${inside.length} write-ups inside`),...inside.map(x=>{const l=el('a','',x.label?`${x.label}: ${x.title}`:x.title);l.href=`post.html?type=${x.kind}&id=${x.slug}`;return l}));
       box.append(a,drop);return box;
     }));
     if(!shown.length)list.append(el('p','','Nothing here yet.'));
@@ -49,13 +49,17 @@ function single(items){
   const inside=extras.filter(x=>x.series===p.slug);
   if(inside.length){
     const list=el('div','feed');
-    inside.forEach(x=>{const a=el('a'),t=el('div');a.href=`post.html?type=letters&id=${x.slug}`;t.append(el('span','label',x.label),el('h2','',x.title),el('p','',x.summary),el('span','more','Read →'));a.append(picture(x),t);list.append(a)});
+    inside.forEach(x=>{const a=el('a'),t=el('div');a.href=`post.html?type=${x.kind}&id=${x.slug}`;t.append(el('span','label',x.label||(x.onRequest?'On request':'')),el('h2','',x.title),el('p','',x.summary),el('span','more','Read →'));a.append(picture(x),t);list.append(a)});
     box.append(el('h2','',`${inside.length} write-ups inside`),list);
   }
   if(p.source){const a=el('a','more','View the original ↗');a.href=p.source;a.target='_blank';a.rel='noreferrer';box.append(a)}
 }
 
 const asked=new URLSearchParams(location.search).get('type');
+// on the Writing page, each series is one card with its pieces in a drop-down
+const seriesCards=work=>work.filter(w=>extras.some(x=>x.series===w.slug)).map(w=>({...w,isSeries:true,topic:'Series',tag:'Series'}));
 const type=page==='work'?'work':page==='blog'?'posts':['work','letters'].includes(asked)?asked:'posts';
-Promise.all([load(type),load('letters').catch(()=>[])]).then(([items,letters])=>(extras=letters,page==='post'?single(items):listing(items,type==='work'?'discipline':'topic',type)))
+Promise.all([load(type),load('letters'),load('posts'),load('work')]).then(([items,letters,posts,work])=>(
+  extras=[...letters.map(x=>({...x,kind:'letters'})),...posts.filter(x=>x.series).map(x=>({...x,kind:'posts'}))],
+  page==='blog'&&(items=[...items.filter(x=>!x.series),...seriesCards(work)]),page==='post'?single(items):listing(items,type==='work'?'discipline':'topic',type)))
   .catch(()=>{(document.querySelector('#list')||document.querySelector('#post')).textContent='Could not load the content. Please refresh.'});
