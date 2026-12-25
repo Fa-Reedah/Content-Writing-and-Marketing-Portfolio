@@ -75,3 +75,11 @@ content:
       - { name: summary, label: Short summary, type: text }
       - { name: body, label: Your writing, type: rich-text, options: { format: html } }
       - { name: source, label: Original link (optional), type: string }
+  - name: site
+    label: Contact links
+    type: file
+    path: content/site.json
+    fields:
+      - { name: email, label: Email, type: string, required: true }
+      - { name: linkedin, label: LinkedIn address, type: string }
+      - { name: phone, label: "Phone, with country code", type: string }
