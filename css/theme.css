@@ -53,23 +53,11 @@ div.project-art {
   letter-spacing: -0.04em;
 }
 
-/* Placeholders are red for now; change these two values to recolour every card. */
+/* Cards: a deep red with the series artwork barely showing, and heavy white text. */
 [class*='tone-'] {
-  --tone: var(--red);
+  --tone: #c92f36;
   --tone-ink: #fff;
 }
-.tile[class*='tone-'],
-#list a[class*='tone-'],
-.feed a[class*='tone-'],
-.project-art[class*='tone-'] {
-  color: #fff;
-}
-#list a[class*='tone-'] :is(h2, p, span),
-.feed a[class*='tone-'] :is(h2, p, span) {
-  color: #fff;
-}
-
-/* Series artwork, kept faint under the red so titles stay readable. */
 .tone-sales {
   --art: url('../media/art/sales-retreat.jpg');
 }
@@ -88,8 +76,143 @@ div.project-art {
 .tile[class*='tone-'],
 #list a[class*='tone-'],
 .feed a[class*='tone-'],
-.project-art[class*='tone-'] {
-  background-image: linear-gradient(rgb(232 62 67 / 80%), rgb(232 62 67 / 88%)), var(--art);
+.project-art[class*='tone-'],
+.banner[class*='tone-'] {
+  color: #fff;
+  background-color: var(--tone);
+  background-image: linear-gradient(rgb(201 47 54 / 92%), rgb(201 47 54 / 95%)), var(--art);
   background-size: cover;
   background-position: center;
+  border-radius: 14px;
+}
+.banner[class*='tone-'] {
+  height: 180px;
+  margin-top: 24px;
+  background-image: linear-gradient(rgb(201 47 54 / 72%), rgb(201 47 54 / 72%)), var(--art);
+}
+#list a[class*='tone-'] :is(h2, p, span),
+.feed a[class*='tone-'] :is(h2, p, span) {
+  color: #fff;
+}
+.tile small,
+.tile b,
+#list a[class*='tone-'] :is(h2, span),
+.feed a[class*='tone-'] :is(h2, span),
+.project-art strong {
+  font-weight: 700;
+}
+#list a[class*='tone-'] p,
+.feed a[class*='tone-'] p {
+  font-weight: 600;
+  font-size: 17px;
+}
+
+/* Spacing on the Work and Writing lists */
+#list {
+  gap: 32px 20px;
+}
+#list a[class*='tone-'] {
+  display: block;
+}
+#list .label,
+.feed .label {
+  margin-top: 0;
+  font-size: 12px;
+}
+
+/* The same lift on every card */
+.tile,
+#list a[class*='tone-'],
+.feed a[class*='tone-'],
+.project-art {
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+.tile:is(:hover, :focus-visible, :active),
+#list a[class*='tone-']:is(:hover, :focus-visible, :active),
+.feed a[class*='tone-']:is(:hover, :focus-visible, :active),
+.project:is(:hover, :focus-visible, :active) .project-art {
+  transform: translateY(-8px) rotate(-0.6deg);
+  box-shadow: 0 18px 30px #0002;
+}
+
+/* Larger pills and article headings */
+.skills span {
+  font-size: 16px;
+  padding: 11px 18px;
+}
+#filters button {
+  font-size: 16px;
+  padding: 9px 18px;
+}
+.post h1 {
+  font-size: clamp(48px, 9vw, 86px);
+  font-weight: 600;
+}
+.post > .label {
+  font-size: 15px;
+}
+.post > p {
+  font-size: 22px;
+  line-height: 1.5;
+}
+.post > h2,
+.body h2,
+.body h3 {
+  font-size: 32px;
+  font-weight: 600;
+}
+.feed h2 {
+  font-size: 27px;
+}
+
+#list.feed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+#list.feed > .series {
+  padding-bottom: 0;
+}
+.project-meta h3 {
+  font-size: 24px;
+}
+.project-meta span {
+  font-size: 12px;
+}
+.project > p {
+  font-size: 15px;
+}
+@media (max-width: 700px) {
+  .site-header nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .site-header nav a {
+    font-size: 17px;
+    white-space: nowrap;
+  }
+}
+
+.eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.65px;
+  font-weight: 700;
+}
+.about h2 em,
+.closing h2 em,
+.picks-heading em {
+  color: var(--red);
+  letter-spacing: -0.04em;
+}
+.more {
+  color: var(--red);
+}
+#list a[class*='tone-'] .more,
+.feed a[class*='tone-'] .more {
+  color: #fff;
+  font-weight: 700;
 }

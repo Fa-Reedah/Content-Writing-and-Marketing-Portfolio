@@ -15,34 +15,29 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css?v=26" />
-    <link rel="stylesheet" href="css/icons.css?v=26" />
-    <link rel="stylesheet" href="css/theme.css?v=27" />
+    <link rel="stylesheet" href="css/style.css?v=28" />
+    <link rel="stylesheet" href="css/icons.css?v=28" />
+    <link rel="stylesheet" href="css/chrome.css?v=28" />
+    <link rel="stylesheet" href="css/theme.css?v=28" />
   </head>
   <body>
-    <header class="topbar">
-      <a class="wordmark" href="#home" aria-label="Saka Fareedah home">SAKA<span>®</span></a>
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="work.html">Work</a><a href="blog.html">Writing</a><a href="#about">About</a
-        ><a href="#experience">Experience</a>
+    <header class="site-header">
+      <a class="brand" href="index.html">saka<i>.</i></a>
+      <nav aria-label="Main navigation">
+        <a href="portfolio.html">Portfolio</a><a href="work.html">Work</a><a href="blog.html">Writing</a
+        ><a href="#" data-link="email">Let’s talk <i class="icon icon-chat" aria-hidden="true"></i></a>
       </nav>
-      <a class="contact-link" href="#" data-link="email"
-        >Let’s talk <i class="icon icon-chat" aria-hidden="true"></i
-      ></a>
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><i></i><i></i></button>
     </header>
     <main id="home">
-      <section class="hero">
-        <div class="hero-words">
-          <p class="hero-kicker">I turn ideas into</p>
+      <div class="cover">
+        <div class="cover-words">
+          <p>I turn ideas into</p>
           <h1>Words that<br /><em>move people.</em></h1>
         </div>
-        <div class="hero-bottom">
-          <a class="round-link" href="#about" aria-label="Read about me"
-            ><i class="icon icon-pen" aria-hidden="true"></i
-          ></a>
-        </div>
-      </section>
+        <button class="intro-arrow" aria-label="Show the page">
+          <i class="icon icon-pen" aria-hidden="true"></i>
+        </button>
+      </div>
 
       <section id="about" class="about section-pad">
         <div class="about-copy">
@@ -121,19 +116,18 @@
         ></a>
       </section>
     </main>
-    <footer>
-      <a class="wordmark" href="#home">SAKA<span>®</span></a
-      ><span>Words with a little more meaning.</span>
+    <footer class="site-footer">
+      <span>Saka Fareedah — writer and brand storyteller</span>
       <div>
-        <a href="#" data-link="linkedin" target="_blank" rel="noreferrer"
-          ><i class="icon icon-linkedin" aria-hidden="true"></i> LinkedIn</a
+        <a href="#" data-link="linkedin"><i class="icon icon-linkedin" aria-hidden="true"></i> LinkedIn</a
         ><a href="#" data-link="phone"><i class="icon icon-phone" aria-hidden="true"></i> Call</a
         ><a href="#" data-link="email"><i class="icon icon-mail" aria-hidden="true"></i> Email</a>
       </div>
       <small>© 2026 Saka Fareedah</small>
     </footer>
-    <script src="js/common.js?v=26"></script>
-    <script src="js/portfolio.js?v=26"></script>
-    <script src="js/countdown.js?v=26"></script>
+    <script src="js/common.js?v=28"></script>
+    <script src="js/portfolio.js?v=28"></script>
+    <script src="js/intro.js?v=28"></script>
+    <script src="js/countdown.js?v=28"></script>
   </body>
 </html>

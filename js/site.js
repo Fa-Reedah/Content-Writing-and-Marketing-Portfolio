@@ -104,7 +104,7 @@ function single(items) {
     ),
     el('p', '', p.summary),
   );
-  if (ownImage(p)) box.append(picture(p));
+  box.append(ownImage(p) ? picture(p) : el('div', `banner tone-${toneOf(p)}`));
   const body = el('div', 'body');
   body.innerHTML = p.body || '';
   box.append(body);

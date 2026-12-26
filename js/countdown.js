@@ -1,7 +1,7 @@
 // A ring around the opening arrow shrinks; when it runs out the page opens by itself.
 (() => {
-  if (!document.body.matches('.covered,.locked')) return;
-  const arrow = document.querySelector('.intro-arrow,.round-link');
+  if (!document.body.matches('.covered')) return;
+  const arrow = document.querySelector('.intro-arrow');
   const ns = 'http://www.w3.org/2000/svg';
   const ring = document.createElementNS(ns, 'svg'),
     circle = document.createElementNS(ns, 'circle');

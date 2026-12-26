@@ -1,11 +1,13 @@
-// Opening screen: the headline alone; the arrow takes you straight to the content.
+// Opening screen: the headline alone; the button takes you to the content.
+// A link to a section (page.html#experience) skips it.
 (() => {
   const cover = document.querySelector('.cover');
+  if (location.hash) return;
   document.body.classList.add('covered');
+  scrollTo(0, 0);
   cover.querySelector('.intro-arrow').addEventListener('click', () => {
-    const first = document.body.classList.contains('covered');
-    if (first) document.body.classList.replace('covered', 'opened');
+    if (document.body.classList.contains('covered')) document.body.classList.replace('covered', 'opened');
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelector('.tools').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+    cover.nextElementSibling.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
   });
 })();

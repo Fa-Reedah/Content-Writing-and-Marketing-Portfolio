@@ -1,23 +1,4 @@
-// Portfolio page: mobile menu, About text, experience list and opening screen.
-(() => {
-  const menuButton = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('.desktop-nav');
-
-  menuButton.addEventListener('click', () => {
-    const open = menuButton.getAttribute('aria-expanded') === 'true';
-    menuButton.setAttribute('aria-expanded', String(!open));
-    menuButton.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation');
-    nav.classList.toggle('open', !open);
-  });
-
-  nav.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.setAttribute('aria-label', 'Open navigation');
-      nav.classList.remove('open');
-    });
-  });
-})();
+// Portfolio page: About text and experience list.
 load('about').then((a) => {
   document.querySelector('#me-intro').textContent = a.intro || '';
   document.querySelector('#me-story').innerHTML = a.story || '';
@@ -44,19 +25,5 @@ load('experience').then((list) => {
       return a;
     }),
   );
-  if (location.hash && !document.body.classList.contains('locked'))
-    document.querySelector(location.hash)?.scrollIntoView();
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 });
-// opening screen: only the headline and arrow until the arrow is pressed
-const arrow = document.querySelector('.round-link');
-if (!location.hash) {
-  document.body.classList.add('locked');
-  scrollTo(0, 0);
-  arrow.addEventListener('click', (e) => {
-    if (!document.body.classList.contains('locked')) return;
-    e.preventDefault();
-    document.body.classList.replace('locked', 'revealed');
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelector('#about').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
-  });
-}
