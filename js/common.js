@@ -31,7 +31,14 @@ const labelled = (tag, className, text, icon) => {
   return node;
 };
 
-// Temporary, to compare designs: show a red placeholder instead of every picture.
-// Set to false to bring the pictures back.
-const PLACEHOLDERS = true;
-const imageSrc = (src) => (PLACEHOLDERS ? 'media/placeholder.svg' : src);
+// Pictures are the series artwork faded into red. A photo uploaded in the CMS is shown as it is.
+const ART = {
+  'sales-retreat': 'sales-retreat',
+  'ib-email': 'ib-email',
+  loveth: 'loveth',
+  'est-audit': 'est-audit',
+};
+const imageSrc = (item) =>
+  item.image && !/^media\/(covers|art)\//.test(item.image)
+    ? item.image
+    : `media/faded/${ART[item.series || item.slug] || 'essays'}.jpg`;

@@ -554,7 +554,7 @@ body {
   }
 }
 
-/* While pictures are placeholders, each tile shows its title. */
+/* Each tile shows its title. */
 .tile .tile-info {
   top: auto;
   bottom: 14px;
@@ -573,4 +573,12 @@ body {
     top: auto !important;
     height: auto !important;
   }
+}
+
+.tile .tile-info b {
+  font-weight: 700;
+}
+.tile .tile-info small {
+  font-weight: 700;
+  color: #fff;
 }
