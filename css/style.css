@@ -4,9 +4,9 @@
   --red: #e73535;
   --muted: #77766f;
   --line: #d9d7d0;
-  --serif: Georgia, 'Times New Roman', serif;
-  --sans: 'DM Sans', Arial, sans-serif;
-  --display: Manrope, 'DM Sans', sans-serif;
+  --serif: var(--font);
+  --sans: var(--font);
+  --display: var(--font);
 }
 * {
   box-sizing: border-box;
@@ -18,7 +18,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--font);
   font-size: 15px;
 }
 a {
@@ -34,11 +34,11 @@ a {
   border-bottom: 1px solid var(--line);
 }
 .wordmark {
-  font: 800 23px var(--display);
+  font: 800 23px var(--font);
   letter-spacing: -2px;
 }
 .wordmark span {
-  font: 600 9px var(--sans);
+  font: 600 9px var(--font);
   vertical-align: top;
   letter-spacing: 0;
   margin-left: 2px;
@@ -92,7 +92,7 @@ footer a:hover {
   color: var(--muted);
 }
 .hero h1 {
-  font: 700 clamp(84px, 13.4vw, 196px)/0.84 var(--display);
+  font: 700 clamp(84px, 13.4vw, 196px)/0.84 var(--font);
   letter-spacing: -0.105em;
   margin: 50px 0 70px;
   position: relative;
@@ -102,7 +102,7 @@ footer a:hover {
 .section-heading h2 em,
 .about h2 em,
 .closing h2 em {
-  font-family: var(--serif);
+  font-family: var(--font);
   font-weight: 400;
   letter-spacing: -0.075em;
   color: var(--red);
@@ -153,7 +153,7 @@ footer a:hover {
   color: var(--red);
   display: grid;
   place-items: center;
-  font: 600 25px var(--serif);
+  font: 600 25px var(--font);
   transform: rotate(-18deg);
 }
 .hero-stamp span {
@@ -183,7 +183,7 @@ footer a:hover {
 .section-heading h2,
 .about h2,
 .closing h2 {
-  font: 700 clamp(55px, 7vw, 98px)/0.91 var(--display);
+  font: 700 clamp(55px, 7vw, 98px)/0.91 var(--font);
   letter-spacing: -0.085em;
   margin: 0;
 }
@@ -258,7 +258,7 @@ footer a:hover {
   color: var(--muted);
 }
 .project-meta h3 {
-  font: 600 20px var(--display);
+  font: 600 20px var(--font);
   letter-spacing: -0.7px;
   margin: 6px 0;
 }
@@ -291,13 +291,13 @@ footer a:hover {
   background: #e3ded1;
   display: grid;
   place-items: center;
-  font: 700 70px var(--display);
+  font: 700 70px var(--font);
   letter-spacing: -10px;
   color: var(--red);
   transform: rotate(-10deg);
 }
 .portrait-mark span {
-  font-family: var(--serif);
+  font-family: var(--font);
   font-weight: 400;
   margin-left: -15px;
   margin-top: 25px;
@@ -306,7 +306,7 @@ footer a:hover {
   font-size: clamp(55px, 6.3vw, 88px);
 }
 .about-lead {
-  font: 26px/1.25 var(--serif);
+  font: 26px/1.25 var(--font);
   max-width: 540px;
   margin: 42px 0 20px;
 }
@@ -358,7 +358,7 @@ footer a:hover {
   text-align: right;
 }
 .roles h3 {
-  font: 600 19px var(--display);
+  font: 600 19px var(--font);
   margin: 0 0 9px;
   letter-spacing: -0.5px;
 }
@@ -619,14 +619,11 @@ footer small {
 
 .desktop-nav a,
 .contact-link {
-  font:
-    italic 500 21px/1 'Cormorant Garamond',
-    Georgia,
-    serif;
+  font: 500 21px/1 var(--font);
 }
 
 .about-story {
-  font: 18px/1.8 var(--serif);
+  font: 18px/1.8 var(--font);
   max-width: 620px;
   color: #3f3e39;
 }
@@ -653,7 +650,7 @@ footer small {
 }
 .hero-kicker {
   margin: 0 0 12px;
-  font: italic 26px/1.2 var(--serif);
+  font: 26px/1.2 var(--font);
   color: var(--muted);
 }
 .hero h1 {
@@ -692,18 +689,18 @@ footer small {
   margin: 0 auto 56px;
 }
 .picks-heading p {
-  font: italic 22px/1.55 var(--serif);
+  font: 22px/1.55 var(--font);
   margin: 0 0 14px;
 }
 .picks-heading h2,
 .since h2 {
-  font: 700 clamp(52px, 8vw, 104px)/0.95 var(--display);
+  font: 700 clamp(52px, 8vw, 104px)/0.95 var(--font);
   letter-spacing: -0.075em;
   margin: 0;
 }
 .picks-heading em,
 .since em {
-  font-family: var(--serif);
+  font-family: var(--font);
   font-weight: 400;
   color: var(--red);
 }
@@ -711,7 +708,7 @@ footer small {
   margin-bottom: 56px;
 }
 .since p {
-  font: italic 21px/1.5 var(--serif);
+  font: 21px/1.5 var(--font);
   max-width: 560px;
   margin: 0 0 10px;
 }
@@ -864,13 +861,6 @@ footer small {
 }
 .project:last-child:nth-child(odd) {
   grid-column: 1/-1;
-}
-
-.project-art {
-  display: block;
-  width: 100%;
-  padding: 0;
-  object-fit: cover;
 }
 
 .skills span {

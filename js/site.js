@@ -9,11 +9,12 @@ const date = (d) =>
       })
     : '';
 const picture = (item) => {
-  const i = el('img', 'pic');
-  if (item.image) i.src = item.image;
-  i.alt = '';
-  i.loading = 'lazy';
-  return i;
+  if (!ownImage(item)) return null;
+  const img = el('img', 'pic');
+  img.src = item.image;
+  img.alt = '';
+  img.loading = 'lazy';
+  return img;
 };
 
 function listing(items, key, type) {
@@ -49,7 +50,8 @@ function listing(items, key, type) {
             i.onRequest ? 'lock' : 'book',
           ),
         );
-        a.append(picture(i), text);
+        a.className = `tone-${toneOf(i)}`;
+        a.append(...[picture(i), text].filter(Boolean));
         const inside = extras.filter((x) => x.series === i.slug);
         if (!inside.length) return a;
         const box = el('div', 'series'),
@@ -102,7 +104,7 @@ function single(items) {
     ),
     el('p', '', p.summary),
   );
-  if (p.image) box.append(picture(p));
+  if (ownImage(p)) box.append(picture(p));
   const body = el('div', 'body');
   body.innerHTML = p.body || '';
   box.append(body);
@@ -127,7 +129,8 @@ function single(items) {
         el('p', '', x.summary),
         labelled('span', 'more', 'Read', x.onRequest ? 'lock' : 'book'),
       );
-      a.append(picture(x), t);
+      a.className = `tone-${toneOf(x)}`;
+      a.append(...[picture(x), t].filter(Boolean));
       list.append(a);
     });
     box.append(el('h2', '', `${inside.length} write-ups inside`), list);

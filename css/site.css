@@ -5,10 +5,7 @@ body {
   margin: 0;
   background: #f7f6f2;
   color: #141414;
-  font:
-    16px/1.6 'DM Sans',
-    Arial,
-    sans-serif;
+  font: 16px/1.6 var(--font);
 }
 a {
   color: inherit;
@@ -32,9 +29,7 @@ footer {
   margin-top: 80px;
 }
 .brand {
-  font:
-    800 23px Manrope,
-    sans-serif;
+  font: 800 23px var(--font);
   letter-spacing: -2px;
 }
 .brand span {
@@ -56,9 +51,7 @@ main {
   padding: 0 5vw;
 }
 h1 {
-  font:
-    800 clamp(56px, 11vw, 160px)/0.95 Manrope,
-    sans-serif;
+  font: 800 clamp(56px, 11vw, 160px)/0.95 var(--font);
   letter-spacing: -0.075em;
   margin: 50px 0 30px;
 }
@@ -127,9 +120,7 @@ a:hover .pic {
   margin-top: 14px;
 }
 h2 {
-  font:
-    700 clamp(23px, 3vw, 36px)/1.12 Manrope,
-    sans-serif;
+  font: 700 clamp(23px, 3vw, 36px)/1.12 var(--font);
   letter-spacing: -0.04em;
   margin: 8px 0;
 }
@@ -156,9 +147,7 @@ h2 {
   aspect-ratio: 16/9;
 }
 .body {
-  font:
-    19px/1.75 Georgia,
-    serif;
+  font: 19px/1.75 var(--font);
   margin: 36px 0;
 }
 .body img {
@@ -180,10 +169,7 @@ h2 {
   }
 }
 header nav a {
-  font:
-    italic 500 21px/1 'Cormorant Garamond',
-    Georgia,
-    serif;
+  font: 500 21px/1 var(--font);
 }
 .feed p,
 .post > p {
@@ -191,10 +177,7 @@ header nav a {
 }
 
 .brand {
-  font:
-    italic 700 36px/1 'Fraunces',
-    Georgia,
-    serif;
+  font: 700 36px/1 var(--font);
   color: #e83e43;
   letter-spacing: -0.06em;
 }
@@ -216,17 +199,12 @@ header nav a {
   max-width: 720px;
 }
 .me h1 {
-  font:
-    italic 700 clamp(46px, 7vw, 92px)/1 'Fraunces',
-    Georgia,
-    serif;
+  font: 700 clamp(46px, 7vw, 92px)/1 var(--font);
   margin: 0 0 20px;
   letter-spacing: -0.04em;
 }
 .lead {
-  font:
-    italic 26px/1.4 Georgia,
-    serif;
+  font: 26px/1.4 var(--font);
 }
 #me-photo {
   width: 300px;
@@ -243,9 +221,7 @@ main section > h2 {
   gap: 28px 18px;
 }
 .picks h3 {
-  font:
-    700 20px/1.25 Manrope,
-    sans-serif;
+  font: 700 20px/1.25 var(--font);
   margin: 8px 0;
 }
 .roles article {
@@ -292,9 +268,7 @@ main section > h2 {
 }
 .cover-words p {
   margin: 0;
-  font:
-    italic 26px/1.2 Georgia,
-    serif;
+  font: 26px/1.2 var(--font);
   color: #77766f;
 }
 .cover h1 {

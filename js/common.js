@@ -30,3 +30,10 @@ const labelled = (tag, className, text, icon) => {
   node.append(mark);
   return node;
 };
+
+// Each series has its own soft tone (see css/theme.css).
+const tones = { 'sales-retreat': 'sales', 'ib-email': 'email', loveth: 'health', 'est-audit': 'tax' };
+const toneOf = (item) => tones[item.series || item.slug] || 'essay';
+
+// Generated covers are not shown in this design; a photo uploaded in the CMS still is.
+const ownImage = (item) => item.image && !/^media\/(covers|art)\//.test(item.image);
