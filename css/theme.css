@@ -222,3 +222,66 @@ div.project-art {
   padding-left: 5vw;
   padding-right: 5vw;
 }
+
+/* Small text: easier to read everywhere */
+body .eyebrow,
+body .label,
+body #list .label,
+body .feed .label,
+body .role-type,
+body .role-date,
+body .roles h3 small {
+  font-size: 14px;
+}
+body .tile small,
+body .project-meta span,
+body .section-intro,
+body .site-footer,
+body .closing > a {
+  font-size: 15px;
+}
+body .about-copy > p:not(.about-lead),
+body .roles p,
+body .project > p {
+  font-size: 16px;
+}
+body .skills span,
+body #filters button,
+body input#search {
+  font-size: 17px;
+}
+
+/* Computer screens: calmer headings */
+@media (min-width: 900px) {
+  body .cover h1 {
+    font-size: clamp(64px, 7.5vw, 108px);
+  }
+  body .landing h1,
+  body .post h1 {
+    font-size: clamp(40px, 4.2vw, 60px);
+  }
+  body .about h2,
+  body .since h2,
+  body .experience .section-heading h2 {
+    font-size: clamp(44px, 4.6vw, 68px);
+  }
+  body .closing h2 {
+    font-size: clamp(52px, 6vw, 84px);
+  }
+  body #list h2,
+  body .feed h2 {
+    font-size: 25px;
+  }
+  body .post > p {
+    font-size: 19px;
+  }
+  body .about-story {
+    font-size: 18px;
+  }
+  body .post > h2,
+  body .body h2,
+  body .body h3,
+  body .project-art strong {
+    font-size: 28px;
+  }
+}
