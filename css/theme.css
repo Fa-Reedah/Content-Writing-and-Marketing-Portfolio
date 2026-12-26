@@ -53,9 +53,9 @@ div.project-art {
   letter-spacing: -0.04em;
 }
 
-/* Cards: a deep red with the series artwork barely showing, and heavy white text. */
+/* Cards: black with the series artwork barely showing, and heavy white text. */
 [class*='tone-'] {
-  --tone: #c92f36;
+  --tone: #161616;
   --tone-ink: #fff;
 }
 .tone-sales {
@@ -80,7 +80,7 @@ div.project-art {
 .banner[class*='tone-'] {
   color: #fff;
   background-color: var(--tone);
-  background-image: linear-gradient(rgb(201 47 54 / 92%), rgb(201 47 54 / 95%)), var(--art);
+  background-image: linear-gradient(rgb(16 16 16 / 82%), rgb(16 16 16 / 90%)), var(--art);
   background-size: cover;
   background-position: center;
   border-radius: 14px;
@@ -88,7 +88,7 @@ div.project-art {
 .banner[class*='tone-'] {
   height: 180px;
   margin-top: 24px;
-  background-image: linear-gradient(rgb(201 47 54 / 72%), rgb(201 47 54 / 72%)), var(--art);
+  background-image: linear-gradient(rgb(16 16 16 / 55%), rgb(16 16 16 / 55%)), var(--art);
 }
 #list a[class*='tone-'] :is(h2, p, span),
 .feed a[class*='tone-'] :is(h2, p, span) {
