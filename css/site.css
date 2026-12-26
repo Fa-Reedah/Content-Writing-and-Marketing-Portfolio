@@ -65,7 +65,7 @@ button[aria-pressed='true'] {
   width: 100%;
   aspect-ratio: 4/3;
   object-fit: cover;
-  background: #e73535;
+  background: #161616;
 }
 .grid a:nth-child(3n + 1) .pic {
   aspect-ratio: 16/8;
@@ -143,7 +143,7 @@ h2 {
   display: flex;
   gap: 40px;
   align-items: center;
-  background: #e83e43;
+  background: #161616;
   color: #fff;
   margin: 0 -5vw;
   padding: 40px 5vw;
