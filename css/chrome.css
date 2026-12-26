@@ -165,3 +165,8 @@
     animation: none;
   }
 }
+
+/* The Portfolio page's <main> has no side padding, so its opened headline needs its own. */
+.opened main#home > .cover {
+  padding: 0 5vw;
+}
