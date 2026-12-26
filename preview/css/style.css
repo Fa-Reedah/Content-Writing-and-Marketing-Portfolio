@@ -1,7 +1,7 @@
 :root {
   --paper: #f7f6f2;
   --ink: #141414;
-  --red: #161616;
+  --red: #e73535;
   --muted: #77766f;
   --line: #d9d7d0;
   --serif: var(--font);
@@ -432,18 +432,18 @@ a {
 /* divider between the opening and About */
 #about.about {
   border-top: 3px solid var(--red);
-  background: #efeeea;
+  background: #fbeae6;
 }
 
 @keyframes press {
   0%,
   100% {
     translate: 0 0;
-    box-shadow: 0 0 0 0 #16161666;
+    box-shadow: 0 0 0 0 #e7353566;
   }
   50% {
     translate: 0 12px;
-    box-shadow: 0 0 0 14px #16161600;
+    box-shadow: 0 0 0 14px #e7353500;
   }
 }
 

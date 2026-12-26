@@ -3,7 +3,7 @@
   --font: 'DM Sans', system-ui, sans-serif;
   --paper: #fbfaf8;
   --ink: #161616;
-  --red: #161616;
+  --red: #e83e43;
 }
 body {
   background: var(--paper);
@@ -215,4 +215,26 @@ div.project-art {
 .feed a[class*='tone-'] .more {
   color: #fff;
   font-weight: 700;
+}
+
+/* Portfolio: red is for small accents only, and every section shares the header's side padding. */
+.section-pad {
+  padding-left: 5vw;
+  padding-right: 5vw;
+}
+#about.about {
+  background: #f0efea;
+  border-color: #d9d7d0;
+}
+.about-copy {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+.cover h1 em,
+.about h2 em,
+.picks-heading em,
+.closing h2 em {
+  color: inherit;
 }
