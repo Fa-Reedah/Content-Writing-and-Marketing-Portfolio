@@ -1,0 +1,70 @@
+/* Shared look: one type family, off-white paper, a soft tone per series. */
+:root {
+  --font: 'DM Sans', system-ui, sans-serif;
+  --paper: #fbfaf8;
+  --ink: #161616;
+  --red: #e83e43;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+}
+em {
+  font-style: normal;
+}
+h1,
+h2,
+h3 {
+  font-weight: 500;
+}
+
+/* Work and Writing lists */
+#list a[class^='tone-'],
+#list .series,
+.feed a[class^='tone-'] {
+  border: 0;
+}
+#list a[class^='tone-'],
+.feed a[class^='tone-'] {
+  background: var(--tone);
+  border-radius: 14px;
+  padding: 24px;
+}
+#list .series {
+  padding: 0;
+}
+#list .label,
+.feed .label {
+  color: var(--tone-ink);
+}
+/* Portfolio selected works */
+.project-art {
+  background: var(--tone);
+  border-radius: 14px;
+  justify-content: flex-end;
+}
+div.project-art {
+  display: flex;
+  padding: 28px;
+}
+.project-art strong {
+  font: 500 clamp(30px, 4vw, 48px)/1.05 var(--font);
+  letter-spacing: -0.04em;
+}
+
+/* Placeholders are red for now; change these two values to recolour every card. */
+[class*='tone-'] {
+  --tone: var(--red);
+  --tone-ink: #fff;
+}
+.tile[class*='tone-'],
+#list a[class*='tone-'],
+.feed a[class*='tone-'],
+.project-art[class*='tone-'] {
+  color: #fff;
+}
+#list a[class*='tone-'] :is(h2, p, span),
+.feed a[class*='tone-'] :is(h2, p, span) {
+  color: #fff;
+}
