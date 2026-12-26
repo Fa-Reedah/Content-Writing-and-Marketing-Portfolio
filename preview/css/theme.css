@@ -68,3 +68,28 @@ div.project-art {
 .feed a[class*='tone-'] :is(h2, p, span) {
   color: #fff;
 }
+
+/* Series artwork, kept faint under the red so titles stay readable. */
+.tone-sales {
+  --art: url('../media/art/sales-retreat.jpg');
+}
+.tone-email {
+  --art: url('../media/art/ib-email.jpg');
+}
+.tone-health {
+  --art: url('../media/art/loveth.jpg');
+}
+.tone-tax {
+  --art: url('../media/art/est-audit.jpg');
+}
+.tone-essay {
+  --art: url('../media/art/essays.jpg');
+}
+.tile[class*='tone-'],
+#list a[class*='tone-'],
+.feed a[class*='tone-'],
+.project-art[class*='tone-'] {
+  background-image: linear-gradient(rgb(232 62 67 / 80%), rgb(232 62 67 / 88%)), var(--art);
+  background-size: cover;
+  background-position: center;
+}
