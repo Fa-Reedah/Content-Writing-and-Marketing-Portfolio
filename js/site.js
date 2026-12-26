@@ -10,7 +10,7 @@ const date = (d) =>
     : '';
 const picture = (item) => {
   const i = el('img', 'pic');
-  if (item.image) i.src = item.image;
+  if (item.image) i.src = imageSrc(item.image);
   i.alt = '';
   i.loading = 'lazy';
   return i;

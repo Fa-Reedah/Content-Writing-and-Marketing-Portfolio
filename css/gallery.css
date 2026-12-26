@@ -553,3 +553,24 @@ body {
     object-position: 50% 82%;
   }
 }
+
+/* While pictures are placeholders, each tile shows its title. */
+.tile .tile-info {
+  top: auto;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 700px) {
+  .tile .tile-info {
+    background: none !important;
+    padding: 0 !important;
+    text-align: left !important;
+    align-items: flex-start !important;
+    top: auto !important;
+    height: auto !important;
+  }
+}

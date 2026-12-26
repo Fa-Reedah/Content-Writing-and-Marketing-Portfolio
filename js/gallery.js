@@ -150,7 +150,7 @@ function makeTile(type, item, client, image) {
   const tile = el('a', 'tile');
   tile.href = `post.html?type=${type}&id=${encodeURIComponent(item.slug)}`;
   const img = el('img');
-  img.src = image;
+  img.src = imageSrc(image);
   img.alt = item.title;
   const info = el('span', 'tile-info');
   info.append(el('small', '', client), el('b', '', item.title));

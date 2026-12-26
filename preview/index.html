@@ -9,24 +9,33 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/gallery.css?v=26" />
-    <link rel="stylesheet" href="css/icons.css?v=26" />
-    <link rel="stylesheet" href="css/theme.css?v=27" />
+    <link rel="stylesheet" href="css/gallery.css?v=28" />
+    <link rel="stylesheet" href="css/icons.css?v=28" />
+    <link rel="stylesheet" href="css/chrome.css?v=28" />
+    <link rel="stylesheet" href="css/theme.css?v=28" />
   </head>
   <body>
-    <header class="gallery-nav">
-      <a class="wordmark" href="index.html">saka<i>.</i></a>
-      <nav>
+    <header class="site-header">
+      <a class="brand" href="index.html">saka<i>.</i></a>
+      <nav aria-label="Main navigation">
         <a href="portfolio.html">Portfolio</a><a href="work.html">Work</a><a href="blog.html">Writing</a
-        ><a href="portfolio.html#experience">Experience</a>
+        ><a href="#" data-link="email">Let’s talk <i class="icon icon-chat" aria-hidden="true"></i></a>
       </nav>
-      <a href="#" data-link="email">Contact</a>
     </header>
     <main class="landing">
       <h1>Words that move people<span>.</span></h1>
       <div class="gallery" aria-label="All writing"></div>
     </main>
-    <script src="js/common.js?v=26"></script>
-    <script src="js/gallery.js?v=26"></script>
+    <footer class="site-footer">
+      <span>Saka Fareedah — writer and brand storyteller</span>
+      <div>
+        <a href="#" data-link="linkedin"><i class="icon icon-linkedin" aria-hidden="true"></i> LinkedIn</a
+        ><a href="#" data-link="phone"><i class="icon icon-phone" aria-hidden="true"></i> Call</a
+        ><a href="#" data-link="email"><i class="icon icon-mail" aria-hidden="true"></i> Email</a>
+      </div>
+      <small>© 2026 Saka Fareedah</small>
+    </footer>
+    <script src="js/common.js?v=28"></script>
+    <script src="js/gallery.js?v=28"></script>
   </body>
 </html>

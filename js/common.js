@@ -30,3 +30,8 @@ const labelled = (tag, className, text, icon) => {
   node.append(mark);
   return node;
 };
+
+// Temporary, to compare designs: show a red placeholder instead of every picture.
+// Set to false to bring the pictures back.
+const PLACEHOLDERS = true;
+const imageSrc = (src) => (PLACEHOLDERS ? 'media/placeholder.svg' : src);
