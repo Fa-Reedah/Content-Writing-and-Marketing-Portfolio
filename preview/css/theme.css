@@ -3,7 +3,7 @@
   --font: 'DM Sans', system-ui, sans-serif;
   --paper: #fbfaf8;
   --ink: #161616;
-  --red: #161616;
+  --red: #e83e43;
 }
 body {
   background: var(--paper);
